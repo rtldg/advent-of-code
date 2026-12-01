@@ -41,6 +41,9 @@ fn swag(filename: &str) -> anyhow::Result<()> {
 	let x = counts.iter().k_largest_by_key(3, |(k, v)| *v);
 	answerp1 = x.map(|(k, v)| *k).product();
 
+	let x = counts.iter().k_smallest_by_key(3, |(k, v)| *v);
+	answerp2 = x.map(|(k, v)| *k).product();
+
 	println!("\n\n====== {filename}:\n{answerp1}\n{answerp2}\n");
 
 	Ok(())
