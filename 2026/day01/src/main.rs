@@ -22,7 +22,6 @@ fn main() -> anyhow::Result<()> {
 }
 
 fn swag(filename: &str) -> anyhow::Result<()> {
-	let mut input0 = std::fs::read_to_string(filename).context(format!("failed to read {filename} to string 1"))?;
 	let mut input0: Vec<String> = std::fs::read_to_string(filename)
 		.context(format!("failed to read {filename} to string 2"))?
 		.trim()
@@ -33,9 +32,14 @@ fn swag(filename: &str) -> anyhow::Result<()> {
 	let mut answerp1 = 0;
 	let mut answerp2 = 0;
 
+	let mut counts: HashMap<u32, u32> = HashMap::new();
+
 	for (lineno, line) in input0.iter().enumerate() {
-		//
+		*counts.entry(line.parse()?).or_default() += 1;
 	}
+
+	let x = counts.iter().k_largest_by_key(3, |(k, v)| *v);
+	answerp1 = x.map(|(k, v)| *k).product();
 
 	println!("\n\n====== {filename}:\n{answerp1}\n{answerp2}\n");
 
