@@ -22,19 +22,23 @@ fn main() -> anyhow::Result<()> {
 }
 
 fn swag(filename: &str) -> anyhow::Result<()> {
-	let mut input0 = std::fs::read_to_string(filename).context(format!("failed to read {filename} to string 1"))?;
-	let mut input0: Vec<String> = std::fs::read_to_string(filename)
-		.context(format!("failed to read {filename} to string 2"))?
-		.trim()
-		.split('\n')
-		.map(str::to_string)
-		.collect();
+	let input0 = std::fs::read_to_string(filename).context(format!("failed to read {filename} to string 1"))?;
+	let input0 = input0.trim();
 
 	let mut answerp1 = 0;
 	let mut answerp2 = 0;
 
-	for (lineno, line) in input0.iter().enumerate() {
-		//
+	let pattern = "roygbvroygbv";
+	let mut start = 0;
+
+	for c in input0.chars() {
+		if start >= pattern.len() / 2 {
+			start -= pattern.len() / 2;
+		}
+		let p = (&pattern[start + 1..]).find(c).unwrap();
+		println!("p={p} start={start}");
+		answerp1 += p + 1;
+		start = p + start + 1;
 	}
 
 	println!("\n\n====== {filename}:\n{answerp1}\n{answerp2}\n");
