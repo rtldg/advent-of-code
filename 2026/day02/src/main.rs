@@ -28,18 +28,32 @@ fn swag(filename: &str) -> anyhow::Result<()> {
 	let mut answerp1 = 0;
 	let mut answerp2 = 0;
 
-	let pattern = "roygbvroygbv";
-	let mut start = 0;
-
-	for c in input0.chars() {
-		if start >= pattern.len() / 2 {
-			start -= pattern.len() / 2;
+	fn calc_dist(input: &str) -> usize {
+		let pattern = "roygbvroygbv";
+		let mut start = 0;
+		let mut dist = 0;
+		for c in input.chars() {
+			if start >= pattern.len() / 2 {
+				start -= pattern.len() / 2;
+			}
+			let p = (&pattern[start + 1..]).find(c).unwrap();
+			//println!("p={p} start={start}");
+			dist += p + 1;
+			start = p + start + 1;
 		}
-		let p = (&pattern[start + 1..]).find(c).unwrap();
-		println!("p={p} start={start}");
-		answerp1 += p + 1;
-		start = p + start + 1;
+		dist
 	}
+
+	answerp1 = calc_dist(&input0);
+
+	let mut p2input = String::new();
+	for c in "rvbgyo".chars() {
+		for _ in 0..input0.chars().filter(|v| *v == c).count() {
+			p2input.push(c);
+		}
+	}
+
+	answerp2 = calc_dist(&p2input);
 
 	println!("\n\n====== {filename}:\n{answerp1}\n{answerp2}\n");
 
