@@ -22,20 +22,44 @@ fn main() -> anyhow::Result<()> {
 }
 
 fn swag(filename: &str) -> anyhow::Result<()> {
-	let mut input0 = std::fs::read_to_string(filename).context(format!("failed to read {filename} to string 1"))?;
-	let mut input0: Vec<String> = std::fs::read_to_string(filename)
-		.context(format!("failed to read {filename} to string 2"))?
+	let mut grid: Vec<Vec<u8>> = std::fs::read_to_string(filename)
+		.context("failed to read input_file to string 2")?
 		.trim()
 		.split('\n')
-		.map(str::to_string)
+		.map(|s| s.as_bytes().to_vec())
+		// .map(str::to_string)
 		.collect();
 
-	let mut answerp1 = 0;
-	let mut answerp2 = 0;
+	let w = grid[0].len();
+	let h = grid.len();
 
-	for (lineno, line) in input0.iter().enumerate() {
-		//
+	let mut answerp1 = 0;
+
+	for cury in 0..h {
+		for curx in 0..w {
+			let current = grid[cury][curx];
+			if current != b'#' {
+				continue;
+			}
+			for nextx in curx + 1..w {
+				let nextxcurrent = grid[cury][nextx];
+				if nextxcurrent != b'#' {
+					continue;
+				}
+				let dist = nextx - curx;
+
+				let nexty = cury + dist;
+				if nexty >= h {
+					continue;
+				}
+				if grid[nexty][curx] == b'#' && grid[nexty][nextx] == b'#' {
+					answerp1 += 1;
+				}
+			}
+		}
 	}
+
+	let mut answerp2 = 0;
 
 	println!("\n\n====== {filename}:\n{answerp1}\n{answerp2}\n");
 
